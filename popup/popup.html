@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>网页表单助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <h1>网页表单助手</h1>
+        <p>保存当前页面表单模板，一键回填。</p>
+      </header>
+
+      <section class="card">
+        <div class="row between">
+          <strong id="page-title">正在读取页面...</strong>
+          <span class="badge" id="field-count">0 个字段</span>
+        </div>
+        <p class="muted" id="page-scope">-</p>
+        <div class="actions">
+          <button id="scan-button" type="button">读取当前表单</button>
+          <button id="open-options-button" type="button" class="secondary">管理模板</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="save-section">
+        <div class="row between">
+          <strong>保存为模板</strong>
+          <span class="muted" id="selected-count">已选 0 项</span>
+        </div>
+        <label class="field-label" for="template-name">模板名称</label>
+        <input id="template-name" type="text" placeholder="例如：商品录入默认模板" />
+        <div id="field-list" class="field-list"></div>
+        <button id="save-template-button" type="button">保存模板</button>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <strong>当前页面模板</strong>
+          <span class="badge" id="template-count">0 个</span>
+        </div>
+        <div id="template-list" class="template-list empty">当前页面还没有模板</div>
+      </section>
+
+      <p class="status" id="status-text"></p>
+    </main>
+
+    <script src="../lib/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

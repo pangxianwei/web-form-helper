@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "网页表单助手",
+  "description": "为后台录入和重复表单操作提供快捷填充与模板能力。",
+  "version": "0.1.0",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "网页表单助手",
+    "default_popup": "popup/popup.html"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["lib/field-utils.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
